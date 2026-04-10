@@ -21,7 +21,7 @@ def start_pipeline():
 
     topic_name = 'transaction'
     start_year = 2015
-    end_year = 2016
+    end_year = 2026
     end_month_limit = 3
 
     print(f"--- 🚀 Bắt đầu Pipeline gửi file tháng lên Kafka ---")

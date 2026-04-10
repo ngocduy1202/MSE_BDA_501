@@ -5,7 +5,7 @@ from google.cloud import storage
 from datetime import datetime
 
 # Cấu hình GCS
-BUCKET_NAME = 'test-bigdata'
+BUCKET_NAME = 'bda-501-final'
 PROJECT_ID = 'bda501-492715'
 storage_client = storage.Client(project=PROJECT_ID)
 
@@ -19,7 +19,7 @@ def upload_raw_message_to_gcs(payload_str):
 
         bucket = storage_client.bucket(BUCKET_NAME)
         # Sử dụng tên file gốc từ Producer, có thể thêm tiền tố thư mục
-        blob_name = f"monthly_data/{file_name}"
+        blob_name = f"transaction_data/{file_name}"
 
         blob = bucket.blob(blob_name)
         blob.upload_from_string(raw_data, content_type='application/jsonl')
