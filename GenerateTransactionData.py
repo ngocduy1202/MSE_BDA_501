@@ -6,7 +6,7 @@ from datetime import datetime, timedelta
 from StockPrice import master_price_configs
 
 
-def generate_massive_stock_jsonl(file_path="huge_beautiful_transactions.jsonl"):
+def generate_massive_stock_jsonl(file_path="huge_transactions.jsonl"):
     # 1. Danh mục sàn, loại lệnh, phía giao dịch
     exchanges = ["HOSE", "HNX", "UPCOM"]
     sides = ["BUY", "SELL"]
@@ -16,7 +16,7 @@ def generate_massive_stock_jsonl(file_path="huge_beautiful_transactions.jsonl"):
     all_tickers = list(master_price_configs.keys())
 
     # 2. Thiết lập thời gian (2010 -> 2026)
-    start_date = datetime(2010, 1, 1, 0, 0, 0)
+    start_date = datetime(2015, 1, 1, 0, 0, 0)
     end_date = datetime(2026, 3, 31, 23, 59, 59)
 
     current_time = start_date
@@ -59,6 +59,11 @@ def generate_massive_stock_jsonl(file_path="huge_beautiful_transactions.jsonl"):
                     "account_id": f"USER_{random.randint(1000972, 9000009, )}",
                     "order_type": random.choice(order_types)
                 }
+                
+                # Introduce nulls in 5-9% of records
+                if random.randint(1, 100) <= 6: # Approx 6%
+                    field_to_nullify = random.choice(["timestamp", "ticker","side", "exchange", "account_id", "order_type"])
+                    txn[field_to_nullify] = None
 
                 # Ghi JSONL
                 f.write(json.dumps(txn) + "\n")
