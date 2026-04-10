@@ -22,7 +22,7 @@ def generate_massive_stock_jsonl():
     end_month_limit = 3
 
     print(f"Bắt đầu sinh dữ liệu từ năm {start_year} đến tháng {end_month_limit}/{end_year}...")
-
+    same_txn_id = str(uuid.uuid4())
     for year in range(start_year, end_year + 1):
         # Xác định tháng kết thúc cho năm hiện tại
         max_month = 12
@@ -80,6 +80,17 @@ def generate_massive_stock_jsonl():
                                     field_to_nullify = random.choice(
                                         ["timestamp", "ticker", "side", "exchange", "account_id", "order_type"])
                                     txn[field_to_nullify] = None
+
+                                # Gây nhiễu dữ liệu trùng txn_id khoảng 3%
+                                if random.randint(1, 100) <= 3:
+                                    field_txn_id = "txn_id"
+                                    txn[field_txn_id] = same_txn_id
+
+
+                                # Gây nhiễu dữ liệu  timestamp sai format khoảng 3%
+                                if random.randint(1, 100) <= 3:
+                                    field_txn_timestamp = "timestamp"
+                                    txn[field_txn_timestamp] = txn_time.strftime("%d-%m-%YT%H:%M:%S.%f")[:-3] + "Z"
 
                                 f.write(json.dumps(txn) + "\n")
                                 total_count_month += 1
